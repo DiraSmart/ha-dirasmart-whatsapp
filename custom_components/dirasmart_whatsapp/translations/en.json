@@ -1,0 +1,38 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "DiraSmart WhatsApp",
+        "description": "Paste the CRM address and this house's token (shown once in the CRM, Settings > Messaging > Manage houses).",
+        "data": {
+          "url": "CRM address",
+          "token": "House token"
+        }
+      }
+    },
+    "error": {
+      "invalid_auth": "The token is not valid.",
+      "cannot_connect": "Could not reach the CRM. Check the address.",
+      "not_configured": "House messaging is not enabled in the CRM."
+    },
+    "abort": {
+      "single_instance_allowed": "Already configured."
+    }
+  },
+  "services": {
+    "enviar": {
+      "name": "Send WhatsApp",
+      "description": "Queues a WhatsApp message in the CRM.",
+      "fields": {
+        "message": {
+          "name": "Message",
+          "description": "Message text."
+        },
+        "target": {
+          "name": "Number",
+          "description": "Number with country code, no +."
+        }
+      }
+    }
+  }
+}

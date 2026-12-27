@@ -1,0 +1,12 @@
+{
+  "domain": "dirasmart_whatsapp",
+  "name": "DiraSmart WhatsApp",
+  "codeowners": ["@DiraSmart"],
+  "config_flow": true,
+  "documentation": "https://github.com/DiraSmart/ha-dirasmart-whatsapp",
+  "issue_tracker": "https://github.com/DiraSmart/ha-dirasmart-whatsapp/issues",
+  "integration_type": "service",
+  "iot_class": "cloud_push",
+  "requirements": [],
+  "version": "1.0.0"
+}

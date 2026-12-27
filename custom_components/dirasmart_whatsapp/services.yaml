@@ -1,0 +1,13 @@
+enviar:
+  fields:
+    message:
+      required: true
+      example: "Hola! Shabat comienza a las 5:37 PM"
+      selector:
+        text:
+          multiline: true
+    target:
+      required: true
+      example: "50761234567"
+      selector:
+        text:
