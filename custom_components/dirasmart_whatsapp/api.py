@@ -29,8 +29,12 @@ def url_del_endpoint(url: str) -> str:
 
 
 def limpiar_numero(numero: object) -> str:
-    """Deja solo los dígitos: acepta +507 6123-4567, 50761234567, etc."""
-    return "".join(c for c in str(numero) if c.isdigit())
+    """Deja solo los dígitos: acepta +507 6123-4567, 50761234567, etc.
+    Los grupos (…@g.us) van tal cual."""
+    texto = str(numero).strip()
+    if texto.endswith("@g.us"):
+        return texto
+    return "".join(c for c in texto if c.isdigit())
 
 
 async def post(hass: HomeAssistant, url: str, token: str, cuerpo: dict) -> int:
@@ -52,6 +56,8 @@ async def post(hass: HomeAssistant, url: str, token: str, cuerpo: dict) -> int:
             if respuesta.status == 401:
                 raise DiraSmartAuthError("Token inválido.", 401)
             raise DiraSmartError(detalle or f"El CRM respondió {respuesta.status}.", respuesta.status)
+    except TimeoutError as err:
+        raise DiraSmartError("El CRM tardó demasiado en responder.") from err
     except aiohttp.ClientError as err:
         raise DiraSmartError(f"No se pudo conectar con el CRM: {err}") from err
 
