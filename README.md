@@ -29,7 +29,24 @@ usa el mismo nombre de servicio.
     target: "50761234567"   # con código de país, sin +; también acepta una lista
 ```
 
-Para mandar a varios contactos, repite la acción por cada número (por ejemplo con
+### Listas de avisos
+
+Para avisar a mucha gente, crea una lista en el CRM (Mensajería → Listas de avisos) y manda
+una sola acción. El CRM cambia `{nombre}` por el nombre de cada persona:
+
+```yaml
+- action: notify.send_wa
+  data:
+    target: "lista:shabat-espanol"
+    message: "Hola *{nombre}*! 👋 Shabat comienza a las 5:37 PM"
+```
+
+Agregar o quitar gente se hace en el CRM, sin tocar Home Assistant. Un envío a una lista
+cuenta como un solo mensaje (máximo 5 envíos a listas cada 10 minutos).
+
+### Sin lista
+
+Para mandar a varios contactos sueltos, repite la acción por cada número (por ejemplo con
 `repeat: for_each:`). Cada casa puede mandar hasta 30 mensajes cada 10 minutos; si se
 pasa, el CRM responde con error y la automatización lo registra.
 

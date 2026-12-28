@@ -30,9 +30,9 @@ def url_del_endpoint(url: str) -> str:
 
 def limpiar_numero(numero: object) -> str:
     """Deja solo los dígitos: acepta +507 6123-4567, 50761234567, etc.
-    Los grupos (…@g.us) van tal cual."""
+    Los grupos (…@g.us) y las listas del CRM (lista:…) van tal cual."""
     texto = str(numero).strip()
-    if texto.endswith("@g.us"):
+    if texto.endswith("@g.us") or texto.lower().startswith("lista:"):
         return texto
     return "".join(c for c in texto if c.isdigit())
 
